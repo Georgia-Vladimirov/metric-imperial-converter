@@ -4,30 +4,28 @@
 const ConvertHandler = require('../controllers/convertHandler.js');
 
 module.exports = function (app) {
-
   const convertHandler = new ConvertHandler();
 
   app.get('/api/convert', function (req, res) {
-
-    const input = req.query.input;
+    const input = req.query.input || '';
 
     const initNum = convertHandler.getNum(input);
     const initUnit = convertHandler.getUnit(input);
     const returnUnit = convertHandler.getReturnUnit(initUnit);
 
-    // Check for invalid number and unit
+    // Invalid number and invalid unit
     if (initNum === 'invalid number' && returnUnit === 'invalid unit') {
-      return res.json({ error: 'invalid number and unit' });
+      return res.json('invalid number and unit');
     }
 
-    // Check for invalid number
+    // Invalid number
     if (initNum === 'invalid number') {
-      return res.json({ error: 'invalid number' });
+      return res.json('invalid number');
     }
 
-    // Check for invalid unit
+    // Invalid unit
     if (returnUnit === 'invalid unit') {
-      return res.json({ error: 'invalid unit' });
+      return res.json('invalid unit');
     }
 
     const returnNum = convertHandler.convert(initNum, initUnit);
@@ -46,7 +44,5 @@ module.exports = function (app) {
       returnUnit: returnUnit,
       string: string
     });
-
   });
-
 };
